@@ -337,3 +337,11 @@ p{margin:0}
 @media(max-width:700px){.vgrid{grid-template-columns:1fr 1fr!important}.vgrid .vlap{grid-column:1/-1;padding:0 4% 14px}}
 .hv-a .laptop{width:100%}
 @media(max-width:560px){.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dev figcaption{font-size:10px;letter-spacing:.04em;text-align:center}}
+/* built on veryabill */
+.built{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;border-top:1px solid var(--line-d);padding-top:clamp(28px,4vw,52px);margin-bottom:clamp(28px,4vw,44px)}
+.built-txt{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.built-txt h4{font:700 clamp(30px,4vw,48px)/1.05 var(--display);letter-spacing:-.025em;margin:0}
+.built-txt p{color:var(--muted-d);max-width:44ch}
+.link-arrow.lt{color:var(--sky)}
+.built-ph{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);max-width:420px;width:100%;justify-self:center}
+@media(max-width:760px){.built{grid-template-columns:1fr}}
