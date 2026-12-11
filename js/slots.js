@@ -8,8 +8,5 @@ window.SLOTS = {
   "gallery-2": "",
   "gallery-3": "",
   "gallery-4": "",
-  "gallery-5": "",
-  "veryabill-dashboard": "",
-  "veryabill-mobile-1": "",
-  "veryabill-mobile-2": ""
+  "gallery-5": ""
 };

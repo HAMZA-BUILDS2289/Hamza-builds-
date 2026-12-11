@@ -318,3 +318,22 @@ p{margin:0}
 .g1{aspect-ratio:4/5}.g3,.g4,.g5{min-height:300px}
 @media(max-width:760px){.g1{aspect-ratio:auto;min-height:260px}.g2,.g4,.g5{min-height:220px}.g3{min-height:260px}}
 .steps li{opacity:.55}
+/* device frames */
+.laptop{width:100%}
+.lap-screen{background:#0b1220;border:1px solid var(--line-d);border-radius:14px 14px 0 0;padding:12px 12px 14px;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.lap-screen img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px}
+.lap-base{height:14px;width:112%;margin-left:-6%;background:linear-gradient(#d7e0f1,#9aaccd);border-radius:0 0 22px 22px;position:relative}
+.lap-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:5px;transform:translateX(-50%);background:#8091b4;border-radius:0 0 8px 8px}
+.devices{margin-bottom:clamp(36px,5vw,64px)}
+.dev-lap{max-width:900px;margin:0 auto;padding:0 6%}
+.dev-note{text-align:center;color:var(--muted-d);font:400 12.5px var(--mono);margin-top:18px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);max-width:900px;margin:0 auto clamp(32px,4vw,52px)}
+.dev{margin:0;display:flex;flex-direction:column;gap:14px;align-items:center}
+.phone{background:#0b1220;border:1px solid var(--line-d);border-radius:clamp(22px,3vw,34px);padding:clamp(5px,.9vw,9px);width:100%;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.phone img{width:100%;aspect-ratio:720/1406;object-fit:cover;object-position:top;border-radius:clamp(17px,2.4vw,26px)}
+.dev figcaption{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d)}
+.vgrid{grid-template-columns:2.2fr 1fr 1fr!important;grid-template-rows:auto!important;align-items:center;margin-bottom:28px}
+.vgrid .vlap{grid-row:auto!important;display:block;padding:0 6% 0 0}
+@media(max-width:700px){.vgrid{grid-template-columns:1fr 1fr!important}.vgrid .vlap{grid-column:1/-1;padding:0 4% 14px}}
+.hv-a .laptop{width:100%}
+@media(max-width:560px){.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dev figcaption{font-size:10px;letter-spacing:.04em;text-align:center}}
