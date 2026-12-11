@@ -18,19 +18,26 @@
 </div></header>
 <a class="wa-float" data-wa href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.2-3 .9.9-2.9-.2-.3A8.1 8.1 0 0 1 12.04 3.8Zm-3 3.6c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.2 5 4.4 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.9-.4-2-1-2.8-2.4-.1-.2 0-.4.1-.5l.4-.5.3-.4c.1-.2 0-.3 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4Z"/></svg></a>
 <main id="main">
-<section class="hero" id="top"><div class="hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div>
+<section class="hero" id="top"><div class="hero-bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i></div><canvas class="net" id="net" aria-hidden="true"></canvas>
 <div class="wrap hero-in">
   <div class="hero-copy">
     <span class="chip"><i></i>Web development team &middot; Ilorin, Nigeria</span>
     <h1><span class="hw"><span style="--i:0">We</span></span> <span class="hw"><span style="--i:1">build</span></span> <span class="hw"><span style="--i:2">digital</span></span> <span class="hw"><span style="--i:3">experiences</span></span> <span class="hw"><span style="--i:4">that</span></span> <span class="grad"><span class="hw"><span style="--i:5">move</span></span> <span class="hw"><span style="--i:6">businesses</span></span> <span class="hw"><span style="--i:7">forward.</span></span></span></h1>
     <p class="lede rv">We are Hamza Builds, a web development team in Ilorin, Nigeria. We design and build premium websites, web applications and business platforms for clinics, shops and growing brands, and we run our own product, Veryabill.</p>
     <div class="cta-row rv"><a class="btn btn-light" href="projects.html">Explore our work</a><a class="btn btn-line" href="contact.html">Let&rsquo;s work together <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    <div class="founder rv"><span class="av"><img id="avatar" src="img/mark.png" alt="" width="52" height="52"></span><div><b>Hamza</b><small>Founder &amp; lead developer</small></div><span class="now"><i></i>Veryabill is live</span></div>
   </div>
   <div class="hv" id="hv" aria-label="Two of our projects">
     <a class="hv-a" href="https://veryabill.com.ng" target="_blank" rel="noopener" aria-label="Veryabill"><div class="laptop "><div class="lap-screen"><img src="img/verya-analytics.webp" alt="Veryabill analytics page on a laptop" width="1500" height="937" fetchpriority="high"></div><div class="lap-base"></div></div></a>
     <a class="hv-b" href="https://www.lascotstudios.com" target="_blank" rel="noopener"><img src="img/lascot-laptop.webp" alt="Lascot Studio website on a laptop" width="1800" height="1000"></a>
     <div class="hv-chip"><i></i>Veryabill is live</div>
   </div>
+</div></section>
+
+<section class="hstats-sec" aria-label="At a glance"><div class="wrap hstats">
+  <div class="rv"><b data-count="8">8</b><span>client cities across Nigeria and Kenya</span></div>
+  <div class="rv"><b data-count="2">2</b><span>countries served from Ilorin</span></div>
+  <div class="rv"><b data-count="1">1</b><span>fintech product we run ourselves</span></div>
 </div></section>
 
 <section class="ticker" aria-label="What we build"><div class="tick-track"><span>Websites</span><span>Web apps</span><span>SaaS products</span><span>Business platforms</span><span>E-commerce</span><span>UI/UX design</span><span>Custom solutions</span><span>Websites</span><span>Web apps</span><span>SaaS products</span><span>Business platforms</span><span>E-commerce</span><span>UI/UX design</span><span>Custom solutions</span></div></section>
@@ -44,6 +51,21 @@
     <p class="rv">Our clients are in Kano, Abuja, Lagos, Port Harcourt, Osogbo, Kaduna, Ibadan and Kutus in Kenya. You deal with us directly, from the first message to launch and after.</p>
     <ul class="tools rv"><li>HTML &amp; CSS</li><li>JavaScript</li><li>Next.js</li><li>Tailwind CSS</li><li>Supabase</li><li>Paystack</li><li>Vercel</li><li>GitHub</li></ul>
     <a class="link-arrow rv" href="about.html">More about us <svg class="ar" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</div></section>
+
+<section class="sec lab dark" id="lab"><div class="wrap">
+  <div class="sec-head"><span class="kicker light">How we build</span><h2 class="rv">Engineered to be fast, secure and easy to run.</h2></div>
+  <div class="bento">
+    <div class="tile term rv"><div class="term-bar"><i></i><i></i><i></i><span>release.sh</span></div><pre id="term" aria-label="A typical release"></pre><p class="tnote">A typical release</p></div>
+    <div class="tile stack rv"><h3>Our stack</h3><ul>
+      <li><b>Next.js &amp; JavaScript</b><span>Fast, search-friendly pages</span></li>
+      <li><b>Supabase</b><span>Accounts, database and security rules</span></li>
+      <li><b>Paystack</b><span>Card payments into your account</span></li>
+      <li><b>Vercel &amp; GitHub</b><span>Hosting, domains and safe releases</span></li></ul></div>
+    <div class="tile rv"><h3>Phone first</h3><p>Most of your customers open your site on a phone, so every page is designed for a small screen first.</p></div>
+    <div class="tile rv"><h3>Real payments</h3><p>Cards through Paystack, or bank transfer, paid straight to the seller&rsquo;s own account.</p></div>
+    <div class="tile rv"><h3>Yours to run</h3><p>Your own domain, your own data and an admin page to manage it, all set up for you.</p></div>
   </div>
 </div></section>
 

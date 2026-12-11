@@ -3,6 +3,7 @@
    Example:  founder: "img/hamza.jpg"
    Leave "" to keep the placeholder. */
 window.SLOTS = {
+  "avatar": "",
   "founder": "",
   "gallery-1": "",
   "gallery-2": "",
