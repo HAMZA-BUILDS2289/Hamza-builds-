@@ -13,7 +13,7 @@ var CONFIG = {
   /* contact links */
   var waNum = CONFIG.whatsapp.replace(/\D/g, "");
   $$("[data-wa]").forEach(function (a) {
-    a.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Hello Hamza, I saw your portfolio and I'd like a website for my business.");
+    a.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Hello Hamza Builds, I saw your portfolio and I'd like a website for my business.");
     a.target = "_blank"; a.rel = "noopener";
   });
   $$("[data-mail]").forEach(function (a) { a.href = "mailto:" + CONFIG.email; });
@@ -72,8 +72,8 @@ var CONFIG = {
       var name = f.name.value.trim(), phone = f.phone.value.trim(), work = f.work.value.trim(), message = f.message.value.trim();
       if (f.site.value) return say("Thank you!", "ok");
       if (name.length < 2) return say("Enter your name.", "err");
-      if (phone.replace(/\D/g, "").length < 7) return say("Enter a phone number I can reach you on.", "err");
-      if (work.length < 2) return say("Tell me which work I did for you.", "err");
+      if (phone.replace(/\D/g, "").length < 7) return say("Enter a phone number we can reach you on.", "err");
+      if (work.length < 2) return say("Tell us which work we did for you.", "err");
       if (!rating) return say("Choose a star rating.", "err");
       if (message.length < 5) return say("Write a short review.", "err");
       var btn = $("#send"); btn.disabled = true; say("Sending...");
@@ -115,7 +115,7 @@ var CONFIG = {
       var n=document.getElementById("c-name").value.trim(), b=document.getElementById("c-biz").value.trim(),
           k=document.getElementById("c-need").value, m=document.getElementById("c-msg").value.trim(), note=document.getElementById("c-note");
       if(n.length<2){note.className="msg err";note.textContent="Enter your name.";return}
-      var t="Hello Hamza, my name is "+n+(b?" from "+b:"")+". I need: "+k+"."+(m?" "+m:"");
+      var t="Hello Hamza Builds, my name is "+n+(b?" from "+b:"")+". I need: "+k+"."+(m?" "+m:"");
       var u="https://wa.me/"+CONFIG.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(t);
       note.className="msg ok"; note.innerHTML="Your message is ready. <a href='"+u+"' target='_blank' rel='noopener'>Open WhatsApp to send it</a>";
       try{window.open(u,"_blank")}catch(x){}
