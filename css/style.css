@@ -433,3 +433,23 @@ h2.in .sw>span,h2.rv.in .sw>span{transform:none}
   .browser,.editor,.portrait,.fchip,.ftile{translate:none}.cursor{display:none}.ed-status{opacity:1}
 }
 @media(hover:none){.tilt{transform:none}}
+
+/* portrait leads the hero */
+.browser{width:66%;top:9%}
+.portrait{top:0;width:35%;z-index:5;filter:drop-shadow(0 26px 34px rgba(16,44,80,.26))}
+.portrait .slot{border-radius:18px}
+.portrait .slot-ph b{font-size:13px}.portrait .slot-ph{padding:12px}.portrait .slot-ph svg{width:26px;height:26px}
+.portrait .slot-ph span{display:block;font-size:11px}
+.ptag{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px;bottom:-16px}
+.ptag b{font:700 13px var(--display)}.ptag small{font:400 10.5px var(--body);color:var(--muted)}
+.t1{left:40%;top:-2%}
+.editor{width:62%;bottom:2%}
+.c1{right:2%;top:2%}
+@media(max-width:560px){.portrait .slot-ph span{display:none}.ptag{padding:6px 11px}.ptag b{font-size:11.5px}.ptag small{font-size:9.5px}.editor{width:70%}}
+.me{display:none}
+@media(max-width:900px){
+  .me{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .me .slot{width:64px;border-radius:50%;border:3px solid #fff;box-shadow:var(--shadow);aspect-ratio:1/1}
+  .me .slot::after,.me .slot-ph span,.me .slot-ph code,.me .slot-ph b{display:none}.me .slot-ph{padding:0}.me .slot-ph svg{width:22px;height:22px}
+  .me>span{display:flex;flex-direction:column;font:700 17px var(--display)}.me small{font:400 12.5px var(--body);color:var(--muted)}
+}
