@@ -135,7 +135,7 @@ section[id]{scroll-margin-top:76px}
 .c2{right:4%;bottom:4%}
 .c2.on{animation:flt 7s ease-in-out infinite .6s}
 .ftile{position:absolute;width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--line-s);box-shadow:var(--shadow);display:grid;place-items:center;font:600 13px var(--mono);color:var(--sky-d);z-index:4;animation:flt 8s ease-in-out infinite}
-.t1{left:6%;top:42%;animation-delay:-2s}.t2{right:-1%;top:46%;animation-delay:-4s}.t3{left:25%;bottom:-1%;animation-delay:-1s}
+.t1{left:6%;top:42%;animation-delay:-2s}.t2{right:-1%;top:46%;animation-delay:-4s}.t3{left:70%;bottom:-3%;animation-delay:-1s}
 @keyframes flt{50%{transform:translateY(-7px)}}
 @media(max-width:560px){.editor{width:72%}.ed-code{min-height:128px}.ftile{width:36px;height:36px;font-size:11px}.t3{display:none}.fchip{font-size:11px;padding:6px 11px}}
 
@@ -359,3 +359,77 @@ section[id]{scroll-margin-top:76px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .js .rv,.asm,.js .codecard .cl{opacity:1;transform:none}.hw>span{transform:none}
 }
+
+/* ===== motion layer ===== */
+/* hero stage: layered mouse + scroll parallax using the separate `translate` property (no clash with float animations) */
+.stage{--mx:0;--my:0;--sy:0}
+.browser{translate:calc(var(--mx)*-6px) calc(var(--my)*-5px + var(--sy)*-.03px);transition:translate .5s var(--ease)}
+.editor{translate:calc(var(--mx)*9px) calc(var(--my)*7px + var(--sy)*.05px);transition:translate .5s var(--ease)}
+.portrait{translate:calc(var(--mx)*-12px) calc(var(--my)*-9px);transition:translate .5s var(--ease)}
+.fchip,.ftile{translate:calc(var(--mx)*14px) calc(var(--my)*10px);transition:translate .6s var(--ease)}
+.stage.paused *{animation-play-state:paused!important}
+/* browser demo parts */
+.br-body{position:relative}
+.cartb{font:500 10px var(--body);color:var(--muted);border:1px solid var(--line-s);border-radius:99px;padding:3px 8px;display:inline-flex;gap:4px;transition:border-color .3s,background .3s}
+.cartb b{font:600 10px var(--mono);color:var(--navy)}
+.cartb.bump{border-color:var(--sky);background:var(--pale);animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.14)}}
+.cursor{position:absolute;left:0;top:0;z-index:6;opacity:0;pointer-events:none;transform:translate(var(--cx,70%),var(--cy,90%));transition:transform 1.2s cubic-bezier(.5,0,.2,1),opacity .4s}
+.cursor.show{opacity:1}
+.cursor svg{display:block;filter:drop-shadow(0 3px 4px rgba(16,44,80,.3))}
+.cursor s{position:absolute;left:2px;top:2px;width:26px;height:26px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--sky);opacity:0;text-decoration:none}
+.cursor.click s{animation:rip .6s ease-out}
+@keyframes rip{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+.b-cta{transition:transform .15s,background .2s}.b-cta.press{transform:scale(.92);background:#4aa9ee}
+.toast{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font:600 11px var(--body);padding:9px 13px;border-radius:9px;box-shadow:0 14px 24px -12px rgba(16,44,80,.6);opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease);z-index:5}
+.toast i{font-style:normal;width:16px;height:16px;border-radius:50%;background:#22b573;display:grid;place-items:center;font-size:10px}
+.toast.show{opacity:1;transform:none}
+.ed-status{display:flex;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid rgba(255,255,255,.1);font:400 11px var(--mono);color:#8fb0d8;opacity:0;transform:translateY(4px);transition:opacity .5s,transform .5s var(--ease)}
+.ed-status u{width:7px;height:7px;border-radius:50%;background:#2fd08a;text-decoration:none}
+.ed-status.on{opacity:1;transform:none}
+html:not(.js) .ed-status{opacity:1}
+@media(max-width:560px){.toast{font-size:10px;padding:7px 10px}.cursor svg{width:18px;height:18px}}
+/* headline shimmer once, after the words land */
+.grad .hw>span{background:linear-gradient(100deg,var(--sky-d) 40%,#9bd8ff 50%,var(--sky-d) 60%) 200% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:wup .8s var(--ease) both,shine 1.6s 1.6s ease-out 1 both;animation-delay:calc(var(--i)*60ms + .1s),calc(var(--i)*90ms + 1.5s)}
+@keyframes shine{from{background-position:200% 0}to{background-position:-60% 0}}
+/* word-by-word section headings */
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.sw>span{display:inline-block;transform:translateY(105%);transition:transform .8s var(--ease) calc(var(--w)*70ms)}
+h2.in .sw>span,h2.rv.in .sw>span{transform:none}
+.js h2.sp.rv{opacity:1;transform:none}
+/* kicker rule draws in */
+.js .kicker.rv{opacity:1;transform:none}
+.js .kicker.rv::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease)}
+.js .kicker.rv.in::before{transform:none}
+/* marquee of technologies */
+.marquee{overflow:hidden;border-top:1px solid var(--line-s);border-bottom:1px solid var(--line-s);background:#fff;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:14px;width:max-content;margin:0;padding:0 7px;list-style:none;animation:mq 46s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track .tech{flex:none;background:var(--soft)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* skills tiles pop in, staggered */
+.js .skill .tech{opacity:0;transform:translateY(10px) scale(.95)}
+.js .skill.in .tech{opacity:1;transform:none;transition:opacity .5s var(--ease) calc(var(--k)*55ms + 200ms),transform .6s var(--ease) calc(var(--k)*55ms + 200ms),border-color .3s,box-shadow .3s}
+.js .skill.in .tech:hover{transform:translateY(-3px);transition-delay:0s}
+.tech:hover i{background:var(--navy);color:#fff}.tech i{transition:background .3s,color .3s}
+/* buttons: light sweep, magnetic nudge */
+.btn{position:relative;overflow:hidden;translate:var(--bx,0) var(--by,0)}
+.btn-navy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%)}
+.btn-navy:hover::after{transform:translateX(120%);transition:transform .8s var(--ease)}
+/* project previews: soft tilt, image reveal */
+.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);will-change:transform}
+.js .bf.rv,.js .lascot-img.rv{clip-path:inset(0 0 100% 0 round 12px);opacity:1;transform:none;transition:clip-path 1.1s var(--ease) var(--d,0ms)}
+.js .bf.rv.in,.js .lascot-img.rv.in{clip-path:inset(0 0 0 0 round 12px)}
+/* services: icon draws on hover, row line grows */
+.cap a{position:relative}
+.cap a::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--sky);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.cap a:hover::before{transform:scaleX(1)}
+/* gallery + slots gentle reveal */
+.gal .slot{transition:transform .6s var(--ease),box-shadow .6s}.gal .slot:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+@media(prefers-reduced-motion:reduce){
+  .mq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+  .sw>span{transform:none}.js .skill .tech,.js .kicker.rv::before{opacity:1;transform:none}
+  .js .bf.rv,.js .lascot-img.rv{clip-path:none}
+  .browser,.editor,.portrait,.fchip,.ftile{translate:none}.cursor{display:none}.ed-status{opacity:1}
+}
+@media(hover:none){.tilt{transform:none}}
