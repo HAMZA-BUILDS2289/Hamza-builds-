@@ -418,8 +418,6 @@ h2.in .sw>span,h2.rv.in .sw>span{transform:none}
 .btn-navy:hover::after{transform:translateX(120%);transition:transform .8s var(--ease)}
 /* project previews: soft tilt, image reveal */
 .tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);will-change:transform}
-.js .bf.rv,.js .lascot-img.rv{clip-path:inset(0 0 100% 0 round 12px);opacity:1;transform:none;transition:clip-path 1.1s var(--ease) var(--d,0ms)}
-.js .bf.rv.in,.js .lascot-img.rv.in{clip-path:inset(0 0 0 0 round 12px)}
 /* services: icon draws on hover, row line grows */
 .cap a{position:relative}
 .cap a::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--sky);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
@@ -429,7 +427,6 @@ h2.in .sw>span,h2.rv.in .sw>span{transform:none}
 @media(prefers-reduced-motion:reduce){
   .mq-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
   .sw>span{transform:none}.js .skill .tech,.js .kicker.rv::before{opacity:1;transform:none}
-  .js .bf.rv,.js .lascot-img.rv{clip-path:none}
   .browser,.editor,.portrait,.fchip,.ftile{translate:none}.cursor{display:none}.ed-status{opacity:1}
 }
 @media(hover:none){.tilt{transform:none}}
@@ -452,4 +449,32 @@ h2.in .sw>span,h2.rv.in .sw>span{transform:none}
   .me .slot{width:64px;border-radius:50%;border:3px solid #fff;box-shadow:var(--shadow);aspect-ratio:1/1}
   .me .slot::after,.me .slot-ph span,.me .slot-ph code,.me .slot-ph b{display:none}.me .slot-ph{padding:0}.me .slot-ph svg{width:22px;height:22px}
   .me>span{display:flex;flex-direction:column;font:700 17px var(--display)}.me small{font:400 12.5px var(--body);color:var(--muted)}
+}
+
+/* phones: show pictures first, cut the reading */
+@media(max-width:700px){
+  .sub{font-size:16px}
+  .flag{display:flex;flex-direction:column;padding:18px;gap:22px}
+  .flag-vis{order:-1;padding:0 0 14%}
+  .flag-txt{gap:14px}
+  .feats li span{display:none}
+  .feats li{padding:11px 10px 11px 0}.feats b{font-size:14px}
+  .flag-vis .dev-note{margin-top:46px}
+  .stores{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:calc(var(--gut)*-1);margin-right:calc(var(--gutr)*-1);padding:0 var(--gutr) 14px var(--gut);scroll-padding-left:var(--gut);-webkit-overflow-scrolling:touch}
+  .store{flex:0 0 80%;scroll-snap-align:start;margin-top:0!important}
+  .store p{font-size:14.5px}
+  .stores::after{content:"";flex:0 0 1px}
+  .cap a{grid-template-columns:44px minmax(0,1fr) 24px;padding:18px 4px}
+  .cap p{display:none}.cap-i{grid-row:auto;width:44px;height:44px}.cap-go{grid-row:auto}
+  .bcard p{display:none}.bcard{padding:20px}
+  .steps p{font-size:15px}
+  .about-txt p:not(.lead){font-size:16px}
+}
+.swipe-hint{display:none}
+@media(max-width:700px){.swipe-hint{display:block;font:400 12px var(--mono);color:var(--muted);margin:-12px 0 36px}}
+@media(max-width:700px){
+  .flag-vis{padding:0}
+  .flag-ph{position:relative;right:auto;bottom:auto;width:58%;margin:-34px auto 0;transform:none}
+  .flag-vis .dev-note{margin-top:14px;text-align:center}
+  .lascot-txt p{font-size:15.5px}
 }
