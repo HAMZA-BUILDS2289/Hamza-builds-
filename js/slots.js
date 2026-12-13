@@ -7,9 +7,9 @@ window.SLOTS = {
   "avatar": "img/me-avatar.webp",
   "founder": "img/me-hero.webp",
   "about": "img/me-about.webp",
-  "gallery-1": "img/me-personal.webp",
-  "gallery-2": "",
-  "gallery-3": "",
-  "gallery-4": "",
-  "gallery-5": ""
+  "gallery-1": "img/me-g1.webp",
+  "gallery-2": "img/me-g2.webp",
+  "gallery-3": "img/me-g3.webp",
+  "gallery-4": "img/me-g4.webp",
+  "gallery-5": "img/me-g5.webp"
 };
