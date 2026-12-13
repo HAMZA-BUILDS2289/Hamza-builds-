@@ -480,3 +480,8 @@ h2.in .sw>span,h2.rv.in .sw>span{transform:none}
 }
 .slot.has img{object-position:50% 12%}
 .gal .slot.has img{object-position:50% 10%}
+/* two-photo gallery: full heads, never cropped at the top */
+.gal2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);max-width:900px}
+.gp .slot{aspect-ratio:4/5}
+.gal2 .slot.has img,.me .slot.has img,.portrait .slot.has img,.about-img .slot.has img{object-position:50% 0%}
+@media(max-width:560px){.gal2{grid-template-columns:1fr}}
