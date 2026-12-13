@@ -478,3 +478,4 @@ h2.in .sw>span,h2.rv.in .sw>span{transform:none}
   .flag-vis .dev-note{margin-top:14px;text-align:center}
   .lascot-txt p{font-size:15.5px}
 }
+.slot.has img{object-position:50% 12%}

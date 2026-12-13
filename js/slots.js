@@ -4,9 +4,10 @@
    Leave "" to keep the placeholder. */
 window.SLOTS = {
   /* "avatar" is the small round photo on phones; "founder" is the large hero and About photo. Use the same picture for both if you like. */
-  "avatar": "",
-  "founder": "",
-  "gallery-1": "",
+  "avatar": "img/me-avatar.webp",
+  "founder": "img/me-hero.webp",
+  "about": "img/me-about.webp",
+  "gallery-1": "img/me-personal.webp",
   "gallery-2": "",
   "gallery-3": "",
   "gallery-4": "",
